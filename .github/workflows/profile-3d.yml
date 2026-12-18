@@ -2,7 +2,6 @@ name: GitHub Profile 3D Contrib
 
 on:
   schedule:
-    # Si aggiorna ogni giorno a mezzanotte UTC
     - cron: "0 0 * * *"
   workflow_dispatch:
   push:
@@ -21,11 +20,56 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: Gianpancrazioy
-      - name: Cambia colore sfondo in #1A1B26
+
+      - name: Rendi lo sfondo trasparente
         run: |
-          sed -i 's/fill="#000000"/fill="#1A1B26"/g' profile-3d-contrib/profile-night-view.svg
-          sed -i 's/fill="#0d1117"/fill="#1A1B26"/g' profile-3d-contrib/profile-night-view.svg
-          sed -i 's/background-color:#000000/background-color:none/g' profile-3d-contrib/profile-night-view.svg
+          sed -i 's/background-color:#[0-9a-fA-F]\{3,6\}/background-color:transparent/g' profile-3d-contrib/profile-night-view.svg
+          sed -i 's/fill="#00000f"/fill="none"/g' profile-3d-contrib/profile-night-view.svg
+          sed -i 's/fill="#000000"/fill="none"/g' profile-3d-contrib/profile-night-view.svg
+          sed -i 's/fill="#0d1117"/fill="none"/g' profile-3d-contrib/profile-night-view.svg
+          sed -i '0,/<rect/{s/fill="[^"]*"/fill="none"/}' profile-3d-contrib/profile-night-view.svg
+
+      - name: Commit & Push
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A .
+          if git diff --staged --quiet; then
+            echo "Nessuna modifica"
+          else
+            git commit -m "Update 3D contribution graph"
+            git push
+          finame: GitHub Profile 3D Contrib
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: generate-github-profile-3d-contrib
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: yoshi389111/github-profile-3d-contrib@latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: Gianpancrazioy
+
+      - name: Rendi lo sfondo trasparente
+        run: |
+          sed -i 's/background-color:#[0-9a-fA-F]\{3,6\}/background-color:transparent/g' profile-3d-contrib/profile-night-view.svg
+          sed -i 's/fill="#00000f"/fill="none"/g' profile-3d-contrib/profile-night-view.svg
+          sed -i 's/fill="#000000"/fill="none"/g' profile-3d-contrib/profile-night-view.svg
+          sed -i 's/fill="#0d1117"/fill="none"/g' profile-3d-contrib/profile-night-view.svg
+          sed -i '0,/<rect/{s/fill="[^"]*"/fill="none"/}' profile-3d-contrib/profile-night-view.svg
+
       - name: Commit & Push
         run: |
           git config user.name github-actions
