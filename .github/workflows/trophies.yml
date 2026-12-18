@@ -1,4 +1,4 @@
-name: Fetch GitHub Trophies
+name: Generate GitHub Trophies Locally
 
 on:
   schedule:
@@ -6,31 +6,37 @@ on:
   workflow_dispatch:
 
 jobs:
-  fetch:
+  build:
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
 
-      - name: Download Trophies SVG
+      - name: Setup Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v1.x
+
+      - name: Clone & Generate Trophies SVG
+        env:
+          TOKEN_1: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          git clone --depth 1 https://github.com/ryo-ma/github-profile-trophy.git /tmp/trophy
+          cd /tmp/trophy
+          deno run --allow-net --allow-env --allow-read api/index.ts &
+          SERVER_PID=$!
+          sleep 4
+          cd "$GITHUB_WORKSPACE"
           mkdir -p assets
-          curl -fSL --retry 5 --retry-delay 10 \
-            "https://github-profile-trophy.vercel.app/?username=Gianpancrazioy&theme=tokyonight&no-frame=true&no-bg=true&margin-w=10&column=6" \
-            -o assets/trophies_new.svg
-          if grep -q "<svg" assets/trophies_new.svg; then
-            mv assets/trophies_new.svg assets/trophies.svg
-          else
-            rm -f assets/trophies_new.svg
-            echo "Risposta non valida, mantengo il vecchio SVG"
-          fi
+          curl -fSL "http://localhost:8080/?username=Gianpancrazioy&theme=tokyonight&no-frame=true&no-bg=true&margin-w=10&column=6" -o assets/trophies.svg
+          kill $SERVER_PID || true
 
       - name: Commit & Push
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
-          if [ -f assets/trophies.svg ]; then
+          if [ -s assets/trophies.svg ] && grep -q "<svg" assets/trophies.svg; then
             git add assets/trophies.svg
             if ! git diff --staged --quiet; then
               git commit -m "Update trophies SVG"
