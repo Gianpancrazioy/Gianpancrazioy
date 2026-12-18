@@ -21,6 +21,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: Gianpancrazioy
+      - name: Cambia colore sfondo in #1A1B26
+        run: |
+          sed -i 's/fill="#000000"/fill="#1A1B26"/g' profile-3d-contrib/profile-night-view.svg
+          sed -i 's/fill="#0d1117"/fill="#1A1B26"/g' profile-3d-contrib/profile-night-view.svg
+          sed -i 's/background-color:#000000/background-color:#1A1B26/g' profile-3d-contrib/profile-night-view.svg
       - name: Commit & Push
         run: |
           git config user.name github-actions
