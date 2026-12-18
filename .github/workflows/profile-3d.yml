@@ -29,6 +29,7 @@ jobs:
           sed -i 's/fill="#0d1117"/fill="none"/g' profile-3d-contrib/profile-night-view.svg
           sed -i '0,/<rect/{s/fill="[^"]*"/fill="none"/}' profile-3d-contrib/profile-night-view.svg
 
+
       - name: Commit & Push
         run: |
           git config user.name github-actions
@@ -38,5 +39,6 @@ jobs:
             echo "Nessuna modifica"
           else
             git commit -m "Update 3D contribution graph"
+            git pull --rebase origin main
             git push
           fi
