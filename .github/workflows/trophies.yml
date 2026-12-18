@@ -1,4 +1,4 @@
-name: Generate GitHub Trophies Locally
+name: GitHub Metrics (Achievements)
 
 on:
   schedule:
@@ -6,60 +6,18 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  github-metrics:
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Setup Deno
-        uses: denoland/setup-deno@v2
+      - uses: lowlighter/metrics@latest
         with:
-          deno-version: v1.x
-
-      - name: Clone & Generate Trophies SVG
-        env:
-          TOKEN_1: ${{ secrets.GITHUB_TOKEN }}
-          PORT: 8080
-        run: |
-          mkdir -p "$GITHUB_WORKSPACE/assets"
-          git clone --depth 1 https://github.com/ryo-ma/github-profile-trophy.git /tmp/trophy
-          cd /tmp/trophy
-
-          # Controlla quale entrypoint esiste (main.ts oppure index.ts) e lo avvia
-          if [ -f "main.ts" ]; then
-            ENTRY="main.ts"
-          else
-            ENTRY="index.ts"
-          fi
-          echo "Avvio $ENTRY..."
-          deno run --allow-net --allow-env --allow-read "$ENTRY" > /tmp/trophy.log 2>&1 &
-          SERVER_PID=$!
-
-          # Aspetta che il server sia effettivamente pronto (max 30 secondi)
-          for i in $(seq 1 15); do
-            if curl -fs "http://localhost:8080/?username=Gianpancrazioy&theme=tokyonight&no-frame=true&no-bg=true&margin-w=10&column=6" -o "$GITHUB_WORKSPACE/assets/trophies.svg" 2>/dev/null; then
-              echo "Trophies SVG generato con successo!"
-              kill $SERVER_PID || true
-              exit 0
-            fi
-            sleep 2
-          done
-
-          echo "Il server non ha risposto in tempo. Log di Deno:"
-          cat /tmp/trophy.log
-          kill $SERVER_PID || true
-          exit 1
-
-      - name: Commit & Push
-        run: |
-          git config user.name github-actions
-          git config user.email github-actions@github.com
-          if [ -s assets/trophies.svg ] && grep -q "<svg" assets/trophies.svg; then
-            git add assets/trophies.svg
-            if ! git diff --staged --quiet; then
-              git commit -m "Update trophies SVG"
-              git push
-            fi
-          fi
+          filename: assets/trophies.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          base: ""
+          plugin_achievements: yes
+          plugin_achievements_threshold: C
+          plugin_achievements_secrets: yes
+          plugin_achievements_display: compact
+          config_timezone: Europe/Rome
