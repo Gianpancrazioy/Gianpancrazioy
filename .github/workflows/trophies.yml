@@ -26,7 +26,15 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/assets"
           git clone --depth 1 https://github.com/ryo-ma/github-profile-trophy.git /tmp/trophy
           cd /tmp/trophy
-          deno run --allow-net --allow-env --allow-read api/index.ts > /tmp/trophy.log 2>&1 &
+
+          # Controlla quale entrypoint esiste (main.ts oppure index.ts) e lo avvia
+          if [ -f "main.ts" ]; then
+            ENTRY="main.ts"
+          else
+            ENTRY="index.ts"
+          fi
+          echo "Avvio $ENTRY..."
+          deno run --allow-net --allow-env --allow-read "$ENTRY" > /tmp/trophy.log 2>&1 &
           SERVER_PID=$!
 
           # Aspetta che il server sia effettivamente pronto (max 30 secondi)
