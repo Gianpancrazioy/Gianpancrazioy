@@ -8,10 +8,8 @@
   <!-- Titolo animato in stile pixel (cicla continuamente) -->
   <img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&weight=400&size=20&pause=1800&color=7AA2F7&center=true&vCenter=true&width=650&height=50&lines=Hi+there,+I'm+Antonio!;Welcome+to+my+Profile" alt="Typing SVG" />
   <div align="center">
-    <p>
-      <sub><i>"May your Heart be your Guiding Key"</i> 🗝️✨</sub>
-    </p>
-  </div>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=14&duration=1&repeat=false&color=7AA2F7&center=true&vCenter=true&width=500&height=30&lines=%22May+your+Heart+be+your+Guiding+Key%22" alt="May your Heart be your Guiding Key" />
+</div>
 </div>
 
 ---
@@ -23,7 +21,7 @@
   <p>
     📍 I live in Italy and I'm currently a student at the <b>University of Salerno</b>.<br />
     🛠️ Working on small projects to learn new skills and expand my knowledge.<br />
-    ☕ Fuelled by curiosity, chill vibes, and late-night coding sessions.
+    ☕ Fuelled by curiosity, chill vibes and late-night coding sessions.
   </p>
 </div>
 
@@ -122,17 +120,15 @@
   </table>
 </div>
 
+<img src="https://raw.githubusercontent.com/Gianpancrazioy/Gianpancrazioy/output/github-contribution-grid-snake-dark.svg" alt="snake" />
+
 ---
 
 <div align="center">
   <!-- Quick Links coordinati -->
   <img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&weight=400&size=18&duration=1500&repeat=false&color=7DCFFF&center=true&vCenter=true&width=400&height=40&lines=Contacts" alt="Contatti" />
   <p>
-    <a href="https://www.linkedin.com/in/antonio-vuolo-410b84442/">
-      <img src="https://img.shields.io/badge/LinkedIn-1A1B26?style=for-the-badge&logo=linkedin&logoColor=7AA2F7" alt="LinkedIn" />
-    </a>
-    <a href="mailto:v.antonio.business@gmail.com">
-      <img src="https://img.shields.io/badge/Email-1A1B26?style=for-the-badge&logo=gmail&logoColor=BB9AF7" alt="Email" />
-    </a>
+    <a href="https://www.linkedin.com/in/antonio-vuolo-410b84442/"><img src="https://img.shields.io/badge/LinkedIn-1A1B26?style=for-the-badge&logo=linkedin&logoColor=7AA2F7" alt="LinkedIn" /></a>
+    <a href="mailto:v.antonio.business@gmail.com"><img src="https://img.shields.io/badge/Email-1A1B26?style=for-the-badge&logo=gmail&logoColor=BB9AF7" alt="Email" /></a>
   </p>
 </div>
