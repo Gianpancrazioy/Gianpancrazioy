@@ -1,0 +1,44 @@
+name: Update GitHub Trophies
+
+on:
+  schedule:
+    # Si aggiorna ogni giorno a mezzanotte UTC
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Deno
+        uses: denoland/setup-deno@v1
+        with:
+          deno-version: v1.x
+
+      - name: Generate Trophies SVG
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p assets
+          deno run --allow-net --allow-env https://raw.githubusercontent.com/ryo-ma/github-profile-trophy/master/index.ts \
+            username=Gianpancrazioy theme=tokyonight no-frame=true no-bg=true margin-w=10 column=6 \
+            > assets/trophies.svg || true
+
+      - name: Commit & Push
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          if [ -s assets/trophies.svg ]; then
+            git add assets/trophies.svg
+            if ! git diff --staged --quiet; then
+              git commit -m "Update GitHub trophies"
+              git push
+            fi
+          fi
