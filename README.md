@@ -1,7 +1,7 @@
 <div align="center">
 
   <!-- Banner principale con RelaxingRobo -->
-  <img src="./gif/robottino.gif" alt="RelaxingRobo" width="380" />
+  <img src="./gif/robottino.gif" alt="RelaxingRobo" width="100%" />
 
   <br /><br />
 
