@@ -103,6 +103,18 @@
   <!-- Si scrive una volta e resta fisso -->
   <img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&weight=400&size=18&duration=1500&repeat=false&color=7AA2F7&center=true&vCenter=true&width=400&height=40&lines=GitHub+Stats" alt="GitHub Stats" />
   <br />
+  <!-- Animazione Snake -->
+  <img src="https://raw.githubusercontent.com/Gianpancrazioy/Gianpancrazioy/output/github-contribution-grid-snake-dark.svg" alt="snake" />
+  <br />
+  
+  <!-- Streak Commits -->
+  <div align="center">
+    <img src="https://streak-stats.demolab.com?user=Gianpancrazioy&theme=tokyonight&hide_border=true&background=1A1B26&ring=7AA2F7&fire=BB9AF7&currStreakLabel=7DCFFF&card_width=850" alt="GitHub Streak" width="100%" />
+  </div>
+  <br/>
+
+  <!-- TROFEI DA RIPROVARE <img src="https://github-profile-trophy.vercel.app/?username=Gianpancrazioy&theme=tokyonight&no-frame=true&no-bg=true&margin-w=10&column=6" alt="GitHub Trophies" /> -->
+  
   <table>
     <tr>
       <td align="center" valign="middle">
@@ -119,8 +131,6 @@
     </tr>
   </table>
 </div>
-
-<img src="https://raw.githubusercontent.com/Gianpancrazioy/Gianpancrazioy/output/github-contribution-grid-snake-dark.svg" alt="snake" />
 
 ---
 
