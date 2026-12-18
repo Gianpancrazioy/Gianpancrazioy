@@ -104,7 +104,7 @@
   <img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&weight=400&size=18&duration=1500&repeat=false&color=7AA2F7&center=true&vCenter=true&width=400&height=40&lines=GitHub+Stats" alt="GitHub Stats" />
   <br />
   <!-- Animazione Snake -->
-  <img src="https://raw.githubusercontent.com/Gianpancrazioy/Gianpancrazioy/output/github-contribution-grid-snake-dark.svg" alt="snake" />
+  <img src="https://raw.githubusercontent.com/Gianpancrazioy/Gianpancrazioy/output/github-contribution-grid-snake-dark.svg" alt="snake" width="100%"/>
   <br />
   
   <!-- Streak Commits -->
@@ -113,23 +113,14 @@
   </div>
   <br/>
 
-  <!-- TROFEI DA RIPROVARE <img src="https://github-profile-trophy.vercel.app/?username=Gianpancrazioy&theme=tokyonight&no-frame=true&no-bg=true&margin-w=10&column=6" alt="GitHub Trophies" /> -->
+<div align="center">
+  <img src="./profile-3d-contrib/profile-night-view.svg" alt="3D Contribution Graph" width="100%" />
+</div>
+
+  <div align="center">
+  <img src="./assets/trophies.svg" alt="GitHub Trophies" width="100%" />
+</div>
   
-  <table>
-    <tr>
-      <td align="center" valign="middle">
-        <img src="https://github-readme-stats-fast.vercel.app/api?username=Gianpancrazioy&show_icons=true&theme=tokyonight&hide_border=true&bg_color=1A1B26&title_color=7AA2F7&icon_color=BB9AF7&text_color=C0CAF5&count_private=true" alt="General Stats" height="165" />
-      </td>
-      <td align="center" valign="middle">
-        <img src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=Gianpancrazioy&layout=compact&theme=tokyonight&hide_border=true&bg_color=1A1B26&title_color=7AA2F7&text_color=C0CAF5" alt="Most Used Languages" height="165" />
-      </td>
-    </tr>
-    <tr>
-      <td colspan="2" align="center" valign="middle">
-        <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Gianpancrazioy&theme=tokyonight" alt="Profile Summary" />
-      </td>
-    </tr>
-  </table>
 </div>
 
 ---
