@@ -6,7 +6,7 @@
   <br /><br />
 
   <!-- Titolo animato in stile pixel (cicla continuamente) -->
-  <img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&weight=400&size=20&pause=1800&color=7AA2F7&center=true&vCenter=true&width=650&height=50&lines=Hi+there,+I'm+Antonio!;Welcome+to+my+Profile" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&weight=400&size=20&pause=1800&color=7AA2F7&center=true&vCenter=true&width=650&height=50&lines=Hi+there,+I'm+Antonio!;Welcome+to+my+Profile!" alt="Typing SVG" />
   <div align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=14&duration=1&repeat=false&color=7AA2F7&center=true&vCenter=true&width=500&height=30&lines=%22May+your+Heart+be+your+Guiding+Key%22" alt="May your Heart be your Guiding Key" />
 </div>
@@ -15,14 +15,38 @@
 ---
 
 <div align="center">
-  <!-- Si scrive una volta e resta fisso -->
-  <img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&weight=400&size=18&duration=1500&repeat=false&color=BB9AF7&center=true&vCenter=true&width=400&height=40&lines=About+Me" alt="About Me" />
+  <table width="100%">
+    <tr>
+      <td align="center">
+        <img src="https://img.shields.io/badge/-%C2%A0%C2%A0%C2%A0Who_am_I%C2%A0%C2%A0%C2%A0-3D59A1?style=flat-square" alt="Who am I" />
+      </td>
+      <td align="left">
+        CS Student at the University of Salerno, Italy
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <img src="https://img.shields.io/badge/-%C2%A0%C2%A0Working_on%C2%A0%C2%A0-6E45A3?style=flat-square" alt="Working on" />
+      </td>
+      <td align="left">
+        <b>SKY</b>, a Machine Learning project blending research and code
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <img src="https://img.shields.io/badge/-Creative_mind-1B7A8C?style=flat-square" alt="Creative mind" />
+      </td>
+      <td align="left">
+        Pianist, gamer, and lover of art, music &amp; great stories
+      </td>
+    </tr>
+  </table>
+</div>
 
-  <p>
-    📍 I live in Italy and I'm currently a student at the <b>University of Salerno</b>.<br />
-    🛠️ Working on small projects to learn new skills and expand my knowledge.<br />
-    ☕ Fuelled by curiosity, chill vibes and late-night coding sessions.
-  </p>
+<sub>
+  <b>IT</b> &nbsp;•&nbsp; Computer Science @ <b>University of Salerno</b>
+</sub>
+
 </div>
 
 ---
