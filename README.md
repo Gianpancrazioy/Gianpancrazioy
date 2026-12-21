@@ -41,11 +41,12 @@
       </td>
     </tr>
   </table>
+  
+  <sub>
+    <b>IT</b> &nbsp;•&nbsp; Computer Science @ <b>University of Salerno</b>
+  </sub>
 </div>
 
-<sub>
-  <b>IT</b> &nbsp;•&nbsp; Computer Science @ <b>University of Salerno</b>
-</sub>
 
 </div>
 
