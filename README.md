@@ -151,6 +151,7 @@
   <!-- Quick Links coordinati -->
   <img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&weight=400&size=18&duration=1500&repeat=false&color=7DCFFF&center=true&vCenter=true&width=400&height=40&lines=Contacts" alt="Contatti" />
   <p>
+    <a href="https://portfolio.link-vuolo.workers.dev"><img src="https://img.shields.io/badge/Portfolio-1A1B26?style=for-the-badge&logo=astro&logoColor=7DCFFF" alt="Portfolio" /></a>
     <a href="https://www.linkedin.com/in/antonio-vuolo-410b84442/"><img src="https://img.shields.io/badge/LinkedIn-1A1B26?style=for-the-badge&logo=linkedin&logoColor=7AA2F7" alt="LinkedIn" /></a>
     <a href="mailto:v.antonio.business@gmail.com"><img src="https://img.shields.io/badge/Email-1A1B26?style=for-the-badge&logo=gmail&logoColor=BB9AF7" alt="Email" /></a>
   </p>
